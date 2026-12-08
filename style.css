@@ -1,0 +1,459 @@
+/*
+  VOICE   a 16-bit JRPG title screen: night, gold lettering, bevelled windows.
+  IDEA    the page behaves like the game's own menus, framed in the same pixel windows.
+  PICTURE the Night Citadel at dusk with the five faction legendaries standing on the hill.
+  COLOUR  void and window navy from the game, gold for titles and the main button, soul-blue accent.
+  TYPE    Pixelify Sans throughout (the game's title face), self-hosted.
+  LAYOUT  full-bleed hero, then centred bands up to 1100px, stacking on phones.
+*/
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url(fonts/PixelifySans-500.ttf) format('truetype');
+  font-weight: 400 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url(fonts/PixelifySans-700.ttf) format('truetype');
+  font-weight: 600 700;
+  font-display: swap;
+}
+
+/* Pixelify's 5 is drawn like an S: digits come from DotGothic16, the game's body font. */
+@font-face {
+  font-family: 'Duskwell Digits';
+  src: url(fonts/DotGothic16-latin.woff2) format('woff2');
+  unicode-range: U+0030-0039;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --font: 'Duskwell Digits', 'Pixelify Sans', system-ui, sans-serif;
+  --void: #0b0a12;
+  --night: #120f20;
+  --fill: #151236;
+  --deep: #0e0c24;
+  --edge: #05040a;
+  --mid: #a9a6c4;
+  --inner: #3d3970;
+  --hi: #e4e2f2;
+  --text: #ece6d6;
+  --muted: #a7a1bd;
+  --gold: #e8c060;
+  --gold-deep: #a8782c;
+  --soul: #7fe0ff;
+  --px: 2px;
+}
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  background: var(--void);
+  color: var(--text);
+  font: 500 17px/1.55 var(--font);
+  overflow-x: clip;
+  -webkit-font-smoothing: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 700;
+  line-height: 1.05;
+  text-wrap: balance;
+  margin: 0;
+}
+h2 {
+  font-size: clamp(30px, 5vw, 44px);
+  color: var(--gold);
+  text-shadow: 4px 4px 0 var(--edge);
+  margin-bottom: 12px;
+}
+h3 {
+  font-size: 22px;
+  color: var(--text);
+}
+p {
+  margin: 0;
+}
+a {
+  color: var(--soul);
+}
+img {
+  image-rendering: pixelated;
+}
+
+/* Hero ---------------------------------------------------------------- */
+.hero {
+  position: relative;
+  min-height: min(100svh, 820px);
+  display: flex;
+  flex-direction: column;
+  background: var(--night) url(img/sky-tall.png) center bottom / cover no-repeat;
+  image-rendering: pixelated;
+  padding: max(16px, env(safe-area-inset-top)) max(5vw, 16px) 0;
+  overflow: clip;
+}
+@media (min-aspect-ratio: 1/1) {
+  .hero {
+    background-image: url(img/sky-wide.png);
+  }
+}
+.top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.brand {
+  font-weight: 700;
+  color: var(--gold);
+  font-size: 20px;
+  margin-right: auto;
+  text-shadow: 2px 2px 0 var(--edge);
+}
+.navlink {
+  color: var(--text);
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--edge);
+  padding: 10px 0;
+}
+.navlink:hover {
+  color: var(--gold);
+}
+.hero-copy {
+  max-width: 620px;
+  margin: clamp(32px, 9vh, 96px) 0 24px;
+}
+h1 {
+  font-size: clamp(56px, 13vw, 112px);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--gold);
+  text-shadow:
+    6px 6px 0 var(--edge),
+    0 0 24px rgba(232, 192, 96, 0.25);
+}
+.tag {
+  font-size: clamp(18px, 3vw, 24px);
+  margin-top: 10px;
+  text-shadow: 2px 2px 0 var(--edge);
+}
+.pitch {
+  margin-top: 18px;
+  max-width: 34em;
+  text-shadow: 2px 2px 0 var(--edge);
+}
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 26px;
+}
+.fine {
+  margin-top: 14px;
+  font-size: 14px;
+  color: var(--muted);
+  text-shadow: 2px 2px 0 var(--edge);
+}
+.legends {
+  margin-top: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: clamp(0px, 2vw, 28px);
+  padding-bottom: 8px;
+  --s: 2;
+}
+/* Five 2x sprites are wider than a phone: their transparent edges overlap instead. */
+@media (max-width: 520px) {
+  .legends {
+    gap: 0;
+  }
+  .legends .sprite {
+    margin-inline: -13px;
+  }
+}
+@media (min-width: 720px) {
+  .legends {
+    --s: 3;
+  }
+}
+
+/* Buttons: the game's bevelled PixelButton ----------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 26px;
+  font: 700 19px/1 var(--font);
+  color: var(--text);
+  text-decoration: none;
+  text-shadow: 2px 2px 0 var(--edge);
+  background: #2a2660;
+  border: 3px solid;
+  border-color: #4a4690 #14123a #14123a #4a4690;
+  outline: var(--px) solid var(--edge);
+  transition: transform 0.08s;
+}
+.btn:hover {
+  filter: brightness(1.12);
+}
+.btn:active {
+  transform: translateY(2px);
+  border-color: #14123a #4a4690 #4a4690 #14123a;
+}
+.btn:focus-visible {
+  outline: 3px solid var(--soul);
+  outline-offset: 3px;
+}
+.btn.gold {
+  background: #8a6420;
+  color: #fff6d8;
+  border-color: #d8b050 #4a3008 #4a3008 #d8b050;
+}
+.btn.gold:active {
+  border-color: #4a3008 #d8b050 #d8b050 #4a3008;
+}
+.big-btn {
+  min-height: 60px;
+  font-size: 24px;
+  padding: 12px 40px;
+  margin-top: 18px;
+}
+
+/* Windows: the game's PixelWindow -------------------------------------- */
+.window {
+  background: var(--fill);
+  border: var(--px) solid var(--inner);
+  outline: var(--px) solid var(--edge);
+  box-shadow:
+    0 0 0 calc(var(--px) * 2) var(--mid),
+    -2px -2px 0 calc(var(--px) * 2) var(--hi),
+    0 0 0 calc(var(--px) * 3) var(--edge);
+  padding: 18px 20px;
+  margin: 8px;
+}
+
+/* Bands --------------------------------------------------------------- */
+.band {
+  padding: clamp(44px, 7vw, 88px) max(5vw, 16px);
+  background: var(--night);
+}
+.band.deep {
+  background: var(--deep);
+}
+.wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.wrap.narrow {
+  max-width: 780px;
+}
+.center {
+  text-align: center;
+}
+.lede {
+  color: var(--muted);
+  margin-bottom: 26px;
+}
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 18px;
+  margin-top: 26px;
+}
+.big {
+  line-height: 0;
+  margin-bottom: 14px;
+}
+.pxnum {
+  image-rendering: pixelated;
+}
+
+/* Screenshot gallery --------------------------------------------------- */
+.gallery {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 8px max(5vw, 16px) 18px;
+  scrollbar-color: var(--inner) transparent;
+}
+@media (min-width: 1180px) {
+  .gallery {
+    justify-content: center;
+  }
+}
+.gallery figure {
+  flex: none;
+  width: min(68vw, 230px);
+  margin: 0;
+  scroll-snap-align: center;
+}
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  image-rendering: auto;
+  border: var(--px) solid var(--inner);
+  outline: var(--px) solid var(--edge);
+  box-shadow: 0 0 0 calc(var(--px) * 2) var(--mid);
+}
+.gallery figcaption {
+  margin-top: 12px;
+  font-size: 15px;
+  color: var(--muted);
+}
+.gallery:focus-visible {
+  outline: 3px solid var(--soul);
+}
+
+/* Factions ------------------------------------------------------------ */
+.factions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 18px;
+}
+.faction {
+  --s: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  background: var(--deep);
+  border: var(--px) solid var(--c);
+  outline: var(--px) solid var(--edge);
+  padding: 20px 14px 18px;
+  margin: 4px;
+}
+.faction .stage {
+  height: calc(64px * 2 + 10px);
+  display: flex;
+  align-items: flex-end;
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--c) 45%, transparent));
+}
+.faction h3 {
+  color: var(--c);
+  margin-top: 6px;
+}
+.faction .ep {
+  font-size: 14px;
+  color: var(--muted);
+}
+.faction .champ {
+  font-size: 14px;
+  color: var(--text);
+}
+.faction p:last-child {
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+/* Sprites: idle animation strips -------------------------------------- */
+.sprite {
+  display: inline-block;
+  flex: none;
+  width: calc(var(--w) * var(--s, 3) * 1px);
+  height: calc(var(--h) * var(--s, 3) * 1px);
+  background: var(--src) 0 0 / calc(var(--w) * var(--n) * var(--s, 3) * 1px) 100% no-repeat;
+  image-rendering: pixelated;
+  animation: idle var(--t) steps(var(--n)) infinite;
+}
+@keyframes idle {
+  to {
+    background-position-x: calc(var(--w) * var(--n) * var(--s, 3) * -1px);
+  }
+}
+
+/* How to play --------------------------------------------------------- */
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 26px;
+}
+.steps li {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+.num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-weight: 700;
+  font-size: 22px;
+  color: var(--edge);
+  background: var(--gold);
+  outline: var(--px) solid var(--edge);
+  box-shadow: 0 0 0 calc(var(--px) * 2) var(--gold-deep);
+}
+.steps p {
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+/* Save ---------------------------------------------------------------- */
+.ticks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 14px;
+}
+.ticks li {
+  padding-left: 28px;
+  position: relative;
+}
+.ticks li::before {
+  content: '◆';
+  position: absolute;
+  left: 0;
+  color: var(--soul);
+}
+strong {
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.final {
+  background: var(--deep) url(img/sky-wide.png) center bottom / cover no-repeat;
+  image-rendering: pixelated;
+  padding-block: clamp(64px, 10vw, 120px);
+}
+.final h2,
+.final .fine {
+  text-shadow: 3px 3px 0 var(--edge);
+}
+
+.foot {
+  padding: 28px max(5vw, 16px) max(28px, env(safe-area-inset-bottom));
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  background: var(--void);
+  display: grid;
+  gap: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sprite {
+    animation: none;
+  }
+}
