@@ -13,4 +13,4 @@ still shows the previous illustrations until every faction is done.
 | `<faction>/animated-portraits/` | Character cards only: short looping portraits with light motion (wings, light, sparkles, blinks). `.mp4` (960×672, 16 fps, 9 s = three 3 s loops) and `.gif` (480 wide, one seamless loop). Marketing only; the game shows still art. |
 | `<faction>/review-sheets/` | Every card of the faction on one numbered sheet, per set. |
 
-Factions so far: **Divine** (43 cards + Lantern Spirit token), **Abyss** (43 cards + Ember Imp and Restless Wraith tokens), **Wilds** (43 cards + Sapling, Pack Wolf and Drake Whelp tokens), **Arcane** (43 cards + Arcane Spark token).
+Factions so far: **Divine** (43 cards + Lantern Spirit token), **Abyss** (43 cards + Ember Imp and Restless Wraith tokens), **Wilds** (43 cards + Sapling, Pack Wolf and Drake Whelp tokens), **Arcane** (43 cards + Arcane Spark token), **Kingdoms** (43 cards + Squire token).
